@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyCast — Live Weather Dashboard powered by Fetch API and Open-Meteo real-time forecasts.">
+  <title>SkyCast — Live Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="weather-shell">
+    <div class="container">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Real-Time Forecast · Open-Meteo API</p>
+          <h1>SkyCast Weather</h1>
+        </div>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button id="unit-c" class="unit-btn is-active" type="button" data-unit="C" aria-pressed="true">°C</button>
+          <button id="unit-f" class="unit-btn" type="button" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </header>
+
+      <section class="search-panel" aria-label="Search city weather">
+        <form id="search-form" class="search-form" novalidate>
+          <label class="sr-only" for="city-input">City name</label>
+          <input
+            id="city-input"
+            type="text"
+            placeholder="Search any city (e.g., Tokyo, London, Mumbai)..."
+            autocomplete="off"
+            maxlength="80"
+          >
+          <button id="search-btn" class="btn btn-primary" type="submit">Get Weather</button>
+        </form>
+
+        <div class="quick-cities" aria-label="Quick city shortcuts">
+          <span>Quick look:</span>
+          <button class="city-chip" type="button" data-city="London">London</button>
+          <button class="city-chip" type="button" data-city="Tokyo">Tokyo</button>
+          <button class="city-chip" type="button" data-city="New York">New York</button>
+          <button class="city-chip" type="button" data-city="Chennai">Chennai</button>
+          <button class="city-chip" type="button" data-city="Sydney">Sydney</button>
+        </div>
+
+        <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="current-section" class="current-card" aria-live="polite" hidden></section>
+
+      <section id="forecast-section" class="forecast-section" hidden>
+        <div class="section-head">
+          <h2>5-Day Forecast</h2>
+          <p id="forecast-timezone" class="timezone-label"></p>
+        </div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
